@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neo Core | Dynamic Reasoner</title>
+    
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="p-6 md:p-12">
+
+    <div id="chatBox" class="chat-container space-y-8 mb-48"></div>
+
+    <div id="inputWrapper">
+        <div class="chat-container relative w-full max-w-3xl flex items-center">
+            <div class="relative flex-grow">
+                <input id="userInput" type="text"
+                    class="w-full bg-white border border-gray-200 rounded-full px-6 py-4 pr-16 shadow-lg focus:outline-none focus:ring-1 focus:ring-gray-100 transition-all"
+                    placeholder="Ask Neo..."
+                    onkeypress="if(event.key==='Enter') startReasoning()">
+                <button onclick="startReasoning()" class="absolute right-2 top-2 bg-black text-white p-2.5 rounded-full hover:bg-gray-800 transition-all">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+                </button>
+            </div>
+            <div id="regenContainer" class="regen-btn" onclick="startReasoning(true)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M23 4v6h-6"></path><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+                <span class="font-bold uppercase tracking-tighter">Retry</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
